@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SkillConnect - Local Workers</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f7fb;
+    color: #172033;
+}
+
+header {
+    background: linear-gradient(135deg, #2563eb, #7c3aed);
+    color: white;
+    padding: 25px;
+    text-align: center;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 32px;
+}
+
+header p {
+    margin: 8px 0 0;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 20px;
+}
+
+.search {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.search input {
+    flex: 1;
+    padding: 14px;
+    border: 1px solid #ccd5e1;
+    border-radius: 10px;
+    font-size: 16px;
+}
+
+button {
+    border: none;
+    padding: 12px 18px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.primary {
+    background: #2563eb;
+    color: white;
+}
+
+.success {
+    background: #16a34a;
+    color: white;
+}
+
+.dark {
+    background: #172033;
+    color: white;
+}
+
+.light {
+    background: white;
+    border: 1px solid #ccd5e1;
+}
+
+.categories {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 12px;
+    margin: 15px 0 30px;
+}
+
+.category {
+    background: white;
+    padding: 20px 10px;
+    text-align: center;
+    border-radius: 15px;
+    cursor: pointer;
+    box-shadow: 0 3px 12px #00000012;
+    transition: 0.2s;
+}
+
+.category:hover {
+    transform: translateY(-3px);
+    border: 2px solid #2563eb;
+}
+
+.icon {
+    display: block;
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.worker-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 18px;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 16px;
+    box-shadow: 0 3px 12px #00000012;
+}
+
+.card h3 {
+    margin: 0 0 7px;
+}
+
+.role {
+    color: #2563eb;
+    font-weight: bold;
+}
+
+.rating {
+    color: #d97706;
+}
+
+.muted {
+    color: #64748b;
+}
+
+.actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 15px;
+}
+
+.actions button {
+    flex: 1;
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+.detail {
+    background: white;
+    padding: 25px;
+    border-radius: 18px;
+    box-shadow: 0 3px 12px #00000012;
+}
+
+.form {
+    display: grid;
+    gap: 13px;
+}
+
+.form input,
+.form select,
+.form textarea {
+    padding: 13px;
+    border: 1px solid #ccd5e1;
+    border-radius: 10px;
+    font-size: 15px;
+}
+
+.chatbox {
+    height: 280px;
+    overflow-y: auto;
+    background: #f8fafc;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+}
+
+.message {
+    background: #e0e7ff;
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 10px;
+    max-width: 80%;
+}
+
+.my-message {
+    margin-left: auto;
+    background: #dcfce7;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: #64748b;
+}
+
+@media(max-width:600px) {
+
+    header h1 {
+        font-size: 26px;
+    }
+
+    .search {
+        flex-direction: column;
+    }
+
+    .actions {
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🛠️ SkillConnect</h1>
+    <p>Find Trusted Local Workers Near You</p>
+</header>
+
+<div class="container">
+
+<nav style="display:flex; flex-wrap:wrap; justify-content:center; gap:10px; padding:12px; background:white; box-shadow:0 2px 10px rgba(0,0,0,0.06); margin-bottom:20px; border-radius:12px;">
+    <a href="index.html" style="text-decoration:none;"><button class="dark" style="padding:10px 16px;">🏠 Main Portal (index.html)</button></a>
+    <button class="primary" style="padding:10px 16px;" onclick="showPage('home')">👷 Explore Workers</button>
+    <button class="light" style="padding:10px 16px;" onclick="showPage('register')">➕ Register Worker</button>
+    <a href="index.html#booking" style="text-decoration:none;"><button class="light" style="padding:10px 16px;">📅 All Bookings</button></a>
+    <a href="index.html#chat" style="text-decoration:none;"><button class="light" style="padding:10px 16px;">💬 Community Chat</button></a>
+</nav>
+
+<!-- HOME PAGE -->
+<section id="home" class="page active">
+
+    <div class="search">
+        <input
+            id="searchInput"
+            type="text"
+            placeholder="Search worker, service or location..."
+            oninput="renderWorkers()"
+        >
+
+        <button class="primary" onclick="renderWorkers()">
+            Search
+        </button>
+    </div>
+
+    <h2>Choose a Category</h2>
+
+    <div class="categories">
+
+        <div class="category" onclick="filterCategory('Plumber')">
+            <span class="icon">🔧</span>
+            Plumber
+        </div>
+
+        <div class="category" onclick="filterCategory('Electrician')">
+            <span class="icon">⚡</span>
+            Electrician
+        </div>
+
+        <div class="category" onclick="filterCategory('Carpenter')">
+            <span class="icon">🪚</span>
+            Carpenter
+        </div>
+
+        <div class="category" onclick="filterCategory('Mason')">
+            <span class="icon">🧱</span>
+            Mason
+        </div>
+
+        <div class="category" onclick="filterCategory('Painter')">
+            <span class="icon">🎨</span>
+            Painter
+        </div>
+
+        <div class="category" onclick="filterCategory('Tailor')">
+            <span class="icon">✂️</span>
+            Tailor
+        </div>
+
+        <div class="category" onclick="filterCategory('Weaver')">
+            <span class="icon">🧵</span>
+            Weaver
+        </div>
+
+        <div class="category" onclick="filterCategory('Housekeeper')">
+            <span class="icon">🧹</span>
+            Housekeeper
+        </div>
+
+        <div class="category" onclick="filterCategory('Motor Mechanic')">
+            <span class="icon">🏍️</span>
+            Motor Mechanic
+        </div>
+
+        <div class="category" onclick="filterCategory('Vehicle Mechanic')">
+            <span class="icon">🚗</span>
+            Vehicle Mechanic
+        </div>
+
+    </div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h2>Available Workers</h2>
+
+        <button class="light" onclick="clearFilter()">
+            Show All
+        </button>
+    </div>
+
+    <div id="workerGrid" class="worker-grid"></div>
+
+    <br>
+
+    <button class="primary" onclick="showPage('register')">
+        ➕ Register New Worker
+    </button>
+
+</section>
+
+
+<!-- WORKER DETAILS -->
+<section id="details" class="page">
+
+    <div id="detailBox" class="detail"></div>
+
+    <br>
+
+    <button class="light" onclick="showPage('home')">
+        ← Back
+    </button>
+
+</section>
+
+
+<!-- BOOKING PAGE -->
+<section id="booking" class="page">
+
+    <div class="detail">
+
+        <h2>📅 Book a Service</h2>
+
+        <p id="bookingWorker" class="role"></p>
+
+        <div class="form">
+
+            <input
+                id="customerName"
+                placeholder="Your Name"
+            >
+
+            <input
+                id="customerPhone"
+                placeholder="Phone Number"
+            >
+
+            <input
+                id="bookingDate"
+                type="date"
+            >
+
+            <input
+                id="bookingTime"
+                type="time"
+            >
+
+            <textarea
+                id="bookingAddress"
+                rows="4"
+                placeholder="Service Address"
+            ></textarea>
+
+            <button class="success" onclick="confirmBooking()">
+                Confirm Booking
+            </button>
+
+            <button class="light" onclick="showPage('home')">
+                Cancel
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CHAT PAGE -->
+<section id="chat" class="page">
+
+    <div class="detail">
+
+        <h2>💬 Chat with Worker</h2>
+
+        <p id="chatWorker" class="role"></p>
+
+        <div id="chatbox" class="chatbox">
+
+            <div class="message">
+                Hello! How can I help you?
+            </div>
+
+        </div>
+
+        <br>
+
+        <div class="search">
+
+            <input
+                id="chatInput"
+                placeholder="Type your message..."
+            >
+
+            <button class="primary" onclick="sendMessage()">
+                Send
+            </button>
+
+        </div>
+
+        <button class="light" onclick="showPage('home')">
+            ← Back
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- REGISTER WORKER -->
+<section id="register" class="page">
+
+    <div class="detail">
+
+        <h2>📝 Register a Worker</h2>
+
+        <p class="muted">
+            Add a new local worker to SkillConnect.
+        </p>
+
+        <div class="form">
+
+            <input
+                id="regName"
+                placeholder="Worker Name"
+            >
+
+            <select id="regRole">
+
+                <option>Plumber</option>
+                <option>Electrician</option>
+                <option>Carpenter</option>
+                <option>Mason</option>
+                <option>Painter</option>
+                <option>Tailor</option>
+                <option>Weaver</option>
+                <option>Housekeeper</option>
+                <option>Motor Mechanic</option>
+                <option>Vehicle Mechanic</option>
+
+            </select>
+
+            <input
+                id="regPhone"
+                placeholder="Phone Number"
+            >
+
+            <input
+                id="regAddress"
+                placeholder="Address / Location"
+            >
+
+            <input
+                id="regRating"
+                type="number"
+                min="1"
+                max="5"
+                step="0.1"
+                value="5"
+            >
+
+            <button class="primary" onclick="addWorker()">
+                Add Worker
+            </button>
+
+            <button class="light" onclick="showPage('home')">
+                ← Back
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+</div>
+
+
+<footer>
+    SkillConnect Prototype<br>
+    Local Workers • Stronger Communities
+</footer>
+
+
+<script>
+
+/* API CONFIGURATION */
+const API_BASE = (window.location.protocol === 'http:' || window.location.protocol === 'https:') ? '' : 'http://127.0.0.1:5000';
+
+/* WORKER DATA */
+let workers = [
+    {
+        id: 1,
+        name: "Ramesh Kumar",
+        role: "Plumber",
+        profession: "Plumber",
+        phone: "9876543210",
+        address: "Anna Nagar, Chennai",
+        rating: 4.8
+    },
+    {
+        id: 2,
+        name: "Kannan",
+        role: "Weaver",
+        profession: "Weaver",
+        phone: "9876543211",
+        address: "Kanchipuram, Tamil Nadu",
+        rating: 4.7
+    },
+    {
+        id: 3,
+        name: "Priya Tailors",
+        role: "Tailor",
+        profession: "Tailor",
+        phone: "9876543212",
+        address: "T. Nagar, Chennai",
+        rating: 4.9
+    },
+    {
+        id: 4,
+        name: "Meena",
+        role: "Housekeeper",
+        profession: "Housekeeper",
+        phone: "9876543213",
+        address: "Velachery, Chennai",
+        rating: 4.6
+    },
+    {
+        id: 5,
+        name: "Ravi Electricals",
+        role: "Electrician",
+        profession: "Electrician",
+        phone: "9876543214",
+        address: "Tambaram, Chennai",
+        rating: 4.8
+    },
+    {
+        id: 6,
+        name: "Suresh Carpenter",
+        role: "Carpenter",
+        profession: "Carpenter",
+        phone: "9876543215",
+        address: "Porur, Chennai",
+        rating: 4.7
+    },
+    {
+        id: 7,
+        name: "Vijay Paint Works",
+        role: "Painter",
+        profession: "Painter",
+        phone: "9876543216",
+        address: "Adyar, Chennai",
+        rating: 4.7
+    },
+    {
+        id: 8,
+        name: "Mohan Builders",
+        role: "Mason",
+        profession: "Mason",
+        phone: "9876543217",
+        address: "Guindy, Chennai",
+        rating: 4.8
+    },
+    {
+        id: 9,
+        name: "Bala Motors",
+        role: "Motor Mechanic",
+        profession: "Motor Mechanic",
+        phone: "9876543218",
+        address: "Ambattur, Chennai",
+        rating: 4.6
+    },
+    {
+        id: 10,
+        name: "Karthik Auto Care",
+        role: "Vehicle Mechanic",
+        profession: "Vehicle Mechanic",
+        phone: "9876543219",
+        address: "Chromepet, Chennai",
+        rating: 4.8
+    }
+];
+
+let currentWorker = null;
+let categoryFilter = "";
+
+/* SYNC WITH BACKEND */
+async function fetchWorkersFromBackend() {
+    try {
+        const res = await fetch(`${API_BASE}/api/workers`);
+        if (res.ok) {
+            const data = await res.json();
+            if (Array.isArray(data) && data.length > 0) {
+                workers = data.map(w => ({
+                    ...w,
+                    role: w.role || w.profession,
+                    profession: w.profession || w.role
+                }));
+                renderWorkers();
+            }
+        }
+    } catch (e) {
+        console.log("Backend offline, using fallback workers data:", e);
+    }
+}
+
+/* DISPLAY WORKERS */
+function renderWorkers() {
+    let search = (document.getElementById("searchInput")?.value || "").toLowerCase().trim();
+
+    let result = workers.filter(function(worker) {
+        let role = worker.role || worker.profession || "";
+        let categoryMatch = categoryFilter === "" || role.toLowerCase() === categoryFilter.toLowerCase();
+        let searchMatch = worker.name.toLowerCase().includes(search) ||
+                          role.toLowerCase().includes(search) ||
+                          (worker.address || "").toLowerCase().includes(search);
+        return categoryMatch && searchMatch;
+    });
+
+    let grid = document.getElementById("workerGrid");
+    if (!grid) return;
+
+    if (result.length === 0) {
+        grid.innerHTML = "<p>No workers found.</p>";
+        return;
+    }
+
+    grid.innerHTML = result.map(function(worker) {
+        return `
+        <div class="card">
+            <h3>${worker.name}</h3>
+            <div class="role">${worker.role || worker.profession}</div>
+            <p>📍 ${worker.address}</p>
+            <p class="rating">⭐ ${worker.rating ?? 5} / 5</p>
+            <div class="actions">
+                <button class="primary" onclick="viewDetails(${worker.id})">View</button>
+                <button class="success" onclick="bookWorker(${worker.id})">Book</button>
+            </div>
+        </div>
+        `;
+    }).join("");
+}
+
+/* CATEGORY FILTER */
+function filterCategory(category) {
+    categoryFilter = category;
+    const searchInput = document.getElementById("searchInput");
+    if (searchInput) searchInput.value = "";
+    renderWorkers();
+}
+
+/* SHOW ALL */
+function clearFilter() {
+    categoryFilter = "";
+    renderWorkers();
+}
+
+/* PAGE NAVIGATION */
+function showPage(pageId) {
+    document.querySelectorAll(".page").forEach(function(page) {
+        page.classList.remove("active");
+    });
+
+    const target = document.getElementById(pageId);
+    if (target) target.classList.add("active");
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+/* WORKER DETAILS */
+function viewDetails(id) {
+    currentWorker = workers.find(function(worker) {
+        return worker.id === id;
+    });
+
+    if (!currentWorker) return;
+
+    document.getElementById("detailBox").innerHTML = `
+        <h2>${currentWorker.name}</h2>
+        <div class="role">${currentWorker.role || currentWorker.profession}</div>
+        <p>📍 <b>Location:</b> ${currentWorker.address}</p>
+        <p>📞 <b>Phone:</b> ${currentWorker.phone}</p>
+        <p class="rating">⭐ <b>Rating:</b> ${currentWorker.rating ?? 5} / 5</p>
+        <div class="actions">
+            <button class="success" onclick="bookWorker(${currentWorker.id})">📅 Book</button>
+            <button class="primary" onclick="openChat(${currentWorker.id})">💬 Chat</button>
+            <button class="dark" onclick="contactWorker()">📞 Contact</button>
+        </div>
+    `;
+
+    showPage("details");
+}
+
+/* BOOK WORKER */
+function bookWorker(id) {
+    currentWorker = workers.find(function(worker) {
+        return worker.id === id;
+    });
+
+    if (!currentWorker) return;
+
+    document.getElementById("bookingWorker").textContent =
+        currentWorker.name + " • " + (currentWorker.role || currentWorker.profession);
+
+    showPage("booking");
+}
+
+/* CONFIRM BOOKING */
+async function confirmBooking() {
+    if (!currentWorker) return;
+
+    let name = document.getElementById("customerName").value.trim();
+    let phone = document.getElementById("customerPhone").value.trim();
+    let date = document.getElementById("bookingDate").value;
+    let time = document.getElementById("bookingTime").value;
+    let address = document.getElementById("bookingAddress").value.trim();
+
+    if (!name || !date || !time) {
+        alert("Please enter your name, date and time.");
+        return;
+    }
+
+    const bookingData = {
+        workerId: currentWorker.id,
+        workerName: currentWorker.name,
+        workerRole: currentWorker.role || currentWorker.profession,
+        customer: name,
+        phone: phone,
+        date: date,
+        time: time,
+        address: address,
+        description: address
+    };
+
+    try {
+        await fetch(`${API_BASE}/api/bookings`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(bookingData)
+        });
+    } catch (e) {
+        console.warn("Backend offline, demo booking logged locally", e);
+    }
+
+    alert("Demo booking confirmed for " + currentWorker.name + "!\nSaved in SkillConnect system.");
+
+    document.getElementById("customerName").value = "";
+    document.getElementById("customerPhone").value = "";
+    document.getElementById("bookingDate").value = "";
+    document.getElementById("bookingTime").value = "";
+    document.getElementById("bookingAddress").value = "";
+
+    showPage("home");
+}
+
+/* CONTACT */
+function contactWorker() {
+    if (!currentWorker) return;
+    alert("Worker Phone Number:\n" + currentWorker.phone);
+}
+
+/* OPEN CHAT */
+async function openChat(id) {
+    currentWorker = workers.find(function(worker) {
+        return worker.id === id;
+    });
+
+    if (!currentWorker) return;
+
+    document.getElementById("chatWorker").textContent =
+        "Chat with " + currentWorker.name;
+
+    const chatbox = document.getElementById("chatbox");
+    chatbox.innerHTML = `<div class="message">Hello! I am ${currentWorker.name}. How can I help you today?</div>`;
+
+    try {
+        const res = await fetch(`${API_BASE}/api/chat/${currentWorker.id}`);
+        if (res.ok) {
+            const messages = await res.json();
+            if (Array.isArray(messages) && messages.length > 0) {
+                chatbox.innerHTML = messages.map(m => {
+                    const isUser = m.sender === 'user' || m.name === 'You';
+                    return `<div class="message ${isUser ? 'my-message' : ''}"><b>${m.name || (isUser ? 'You' : currentWorker.name)}:</b> ${m.text || m.message}</div>`;
+                }).join("");
+            }
+        }
+    } catch (e) {
+        console.log("Chat offline fallback:", e);
+    }
+
+    showPage("chat");
+    setTimeout(() => {
+        chatbox.scrollTop = chatbox.scrollHeight;
+    }, 100);
+}
+
+/* SEND CHAT MESSAGE */
+async function sendMessage() {
+    let input = document.getElementById("chatInput");
+    let message = input.value.trim();
+    if (message === "" || !currentWorker) return;
+
+    const chatbox = document.getElementById("chatbox");
+    chatbox.innerHTML += `<div class="message my-message"><b>You:</b> ${message}</div>`;
+    input.value = "";
+    chatbox.scrollTop = chatbox.scrollHeight;
+
+    try {
+        const res = await fetch(`${API_BASE}/api/chat/${currentWorker.id}`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ name: "You", message: message })
+        });
+        if (res.ok) {
+            const data = await res.json();
+            if (data.reply) {
+                setTimeout(() => {
+                    chatbox.innerHTML += `<div class="message"><b>${data.reply.name}:</b> ${data.reply.text}</div>`;
+                    chatbox.scrollTop = chatbox.scrollHeight;
+                }, 400);
+            }
+        }
+    } catch (e) {
+        console.warn("Backend chat offline, message displayed in DOM", e);
+    }
+}
+
+/* ADD NEW WORKER */
+async function addWorker() {
+    let name = document.getElementById("regName").value.trim();
+    let role = document.getElementById("regRole").value;
+    let phone = document.getElementById("regPhone").value.trim();
+    let address = document.getElementById("regAddress").value.trim();
+    let rating = parseFloat(document.getElementById("regRating").value) || 5;
+
+    if (!name || !phone || !address) {
+        alert("Please fill all required fields.");
+        return;
+    }
+
+    const newWorker = {
+        name: name,
+        role: role,
+        profession: role,
+        phone: phone,
+        address: address,
+        rating: rating
+    };
+
+    try {
+        const res = await fetch(`${API_BASE}/api/workers`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(newWorker)
+        });
+        if (res.ok) {
+            const saved = await res.json();
+            newWorker.id = saved.id;
+        } else {
+            newWorker.id = Date.now();
+        }
+    } catch (e) {
+        newWorker.id = Date.now();
+    }
+
+    workers.push(newWorker);
+    alert("Worker added successfully to SkillConnect!");
+
+    document.getElementById("regName").value = "";
+    document.getElementById("regPhone").value = "";
+    document.getElementById("regAddress").value = "";
+
+    showPage("home");
+    renderWorkers();
+}
+
+/* CHAT INPUT ENTER KEY */
+document.getElementById("chatInput")?.addEventListener("keydown", function(e) {
+    if (e.key === "Enter") {
+        sendMessage();
+    }
+});
+
+/* INITIAL LOAD */
+renderWorkers();
+fetchWorkersFromBackend();
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SkillConnect - Local Service Finder</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f3f6fb;
+    color: #202b3c;
+}
+
+header {
+    background: #173b68;
+    color: white;
+    padding: 22px;
+    text-align: center;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px;
+    background: #fff;
+}
+
+button, nav button {
+    border: none;
+    border-radius: 7px;
+    padding: 11px 15px;
+    background: #1769aa;
+    color: white;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+button:hover {
+    background: #104c80;
+}
+
+nav button {
+    background: #e5eef9;
+    color: #173b68;
+}
+
+.container {
+    width: 94%;
+    max-width: 1000px;
+    margin: 22px auto;
+}
+
+.hero {
+    background: #dcecff;
+    padding: 25px;
+    border-radius: 14px;
+    text-align: center;
+}
+
+input, select, textarea {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: 1px solid #ccd3dd;
+    border-radius: 7px;
+    font-size: 15px;
+}
+
+textarea {
+    min-height: 75px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+    margin-top: 18px;
+}
+
+.card, .panel {
+    background: white;
+    padding: 18px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px #0000000d;
+    overflow-wrap: anywhere;
+}
+
+.card h3 {
+    color: #173b68;
+}
+
+.tag {
+    display: inline-block;
+    background: #e1f5e9;
+    color: #17643a;
+    padding: 5px 8px;
+    border-radius: 5px;
+    font-size: 12px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.notice {
+    background: #fff4d5;
+    padding: 12px;
+    border-radius: 8px;
+    line-height: 1.5;
+}
+
+.success {
+    color: #16733c;
+    font-weight: bold;
+}
+
+footer {
+    margin-top: 35px;
+    padding: 22px;
+    text-align: center;
+    background: #173b68;
+    color: white;
+}
+
+label {
+    display: block;
+    margin-top: 10px;
+}
+
+.checkbox {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+}
+
+.checkbox input {
+    width: auto;
+    margin-top: 3px;
+}
+
+.small {
+    font-size: 13px;
+    color: #526174;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🛠️ SkillConnect</h1>
+    <p>Find Trusted Local Service Workers Near You</p>
+</header>
+
+<nav>
+    <button onclick="showPage('home')">🏠 Home</button>
+    <button onclick="showPage('workers')">👷 Workers</button>
+    <button onclick="showPage('register')">📝 For Registration</button>
+    <button onclick="showPage('booking')">📅 Booking</button>
+    <button onclick="showPage('chat')">💬 Chat</button>
+    <button onclick="showPage('payment')">💳 Demo Payment</button>
+    <a href="content.html" style="text-decoration:none;"><button style="background:linear-gradient(135deg, #2563eb, #7c3aed);color:white;font-weight:bold;">⚡ Interactive Worker Hub (content.html) ➔</button></a>
+</nav>
+
+<main class="container">
+
+<!-- HOME PAGE -->
+<section id="home">
+    <div class="hero">
+        <h2>Find the Right Worker for Your Needs</h2>
+        <p>Plumbers, Weavers, Tailors, Electricians and more.</p>
+        <input id="homeSearch"
+               placeholder="Search profession or location..."
+               oninput="searchHome()">
+        <button onclick="showPage('workers')">Explore Workers</button>
+        <button onclick="showPage('register')">Register as a Worker</button>
+        <a href="content.html" style="text-decoration:none;"><button style="background:linear-gradient(135deg, #2563eb, #7c3aed);color:white;margin-top:6px;">⚡ Open Visual Worker Hub ➔</button></a>
+    </div>
+
+    <h2>Popular Categories</h2>
+    <div class="grid">
+        <div class="card">🔧 <h3>Plumber</h3></div>
+        <div class="card">🧶 <h3>Weaver</h3></div>
+        <div class="card">⚡ <h3>Electrician</h3></div>
+        <div class="card">🪚 <h3>Carpenter</h3></div>
+        <div class="card">🧵 <h3>Tailor</h3></div>
+        <div class="card">🎨 <h3>Painter</h3></div>
+        <div class="card">🧱 <h3>Mason</h3></div>
+        <div class="card">🧹 <h3>Housekeeper</h3></div>
+        <div class="card">🚗 <h3>Vehicle Mechanic</h3></div>
+    </div>
+</section>
+
+<!-- WORKERS PAGE -->
+<section id="workers" class="hidden">
+    <h2>👷 Available Workers</h2>
+    <input id="workerSearch"
+           placeholder="Search name, profession or location..."
+           oninput="renderWorkers()">
+    <div id="workerList" class="grid"></div>
+</section>
+
+<!-- REGISTRATION PAGE -->
+<section id="register" class="hidden">
+    <div class="panel">
+        <h2>📝 Worker Registration</h2>
+
+        <p class="notice">
+            Demo project only. Do not enter real Aadhaar or PAN details.
+            The verification checkbox below is simulated and does not
+            verify anyone's identity.
+        </p>
+
+        <form id="registrationForm">
+            <label>Full Name *</label>
+            <input id="regName" required maxlength="80">
+
+            <label>Phone Number *</label>
+            <input id="regPhone" type="tel"
+                   pattern="[0-9]{10}"
+                   maxlength="10"
+                   placeholder="10-digit phone number"
+                   required>
+
+            <label>Email (Optional)</label>
+            <input id="regEmail" type="email" maxlength="120">
+
+            <label>Profession *</label>
+            <select id="regProfession" required>
+                <option value="">Select Profession</option>
+                <option>Plumber</option>
+                <option>Weaver</option>
+                <option>Tailor</option>
+                <option>Electrician</option>
+                <option>Carpenter</option>
+                <option>Painter</option>
+                <option>Mason</option>
+                <option>Housekeeper</option>
+                <option>Vehicle Mechanic</option>
+                <option>Motor Mechanic</option>
+                <option>AC Technician</option>
+                <option>Other</option>
+            </select>
+
+            <label>Address / Location *</label>
+            <textarea id="regAddress"
+                      maxlength="300" required></textarea>
+
+            <label>PAN Card Number (Optional)</label>
+            <input id="regPan"
+                   placeholder="Leave blank if not applicable"
+                   maxlength="20">
+
+            <label>Aadhaar Verification (Demo) *</label>
+            <div class="checkbox">
+                <input type="checkbox" id="aadhaarDemo" required>
+                <span>
+                    I completed the demo verification step.
+                    This is not official Aadhaar verification.
+                </span>
+            </div>
+
+            <p class="small">
+                No Aadhaar number or Aadhaar document is collected.
+                Real identity verification requires an authorized service.
+            </p>
+
+            <button type="submit">Register Worker</button>
+        </form>
+
+        <p id="regMessage" role="status"></p>
+    </div>
+</section>
+
+<!-- BOOKING PAGE -->
+<section id="booking" class="hidden">
+    <div class="panel">
+        <h2>📅 Book a Worker</h2>
+        <form id="bookingForm">
+            <label>Your Name *</label>
+            <input id="bookName" required maxlength="80">
+
+            <label>Select Worker *</label>
+            <select id="bookWorker" required></select>
+
+            <label>Service Date *</label>
+            <input id="bookDate" type="date" required>
+
+            <label>Preferred Time *</label>
+            <input id="bookTime" type="time" required>
+
+            <label>Work Description *</label>
+            <textarea id="bookDescription" required maxlength="500"></textarea>
+
+            <button type="submit">Confirm Demo Booking</button>
+        </form>
+        <p id="bookMessage" role="status"></p>
+        <div id="bookingList"></div>
+    </div>
+</section>
+
+<!-- CHAT PAGE -->
+<section id="chat" class="hidden">
+    <div class="panel">
+        <h2>💬 Demo Chat</h2>
+        <p class="notice">
+            This is a local demo chat. Messages are saved only in this
+            browser and are not sent to another person.
+        </p>
+        <div id="chatMessages"></div>
+        <form id="chatForm">
+            <input id="chatName" placeholder="Your name" required maxlength="80">
+            <textarea id="chatText"
+                      placeholder="Type a message..."
+                      required maxlength="500"></textarea>
+            <button type="submit">Send Demo Message</button>
+        </form>
+    </div>
+</section>
+
+<!-- PAYMENT PAGE -->
+<section id="payment" class="hidden">
+    <div class="panel">
+        <h2>💳 Demo Payment</h2>
+        <p>This page is for project demonstration only.</p>
+        <label>Booking Reference</label>
+        <input id="paymentReference" placeholder="Optional booking reference">
+        <label>Demo Amount (₹)</label>
+        <input id="paymentAmount" type="number" min="1" max="100000"
+               value="100">
+        <button onclick="demoPayment()">Simulate Demo Payment</button>
+        <p id="paymentMessage" role="status"></p>
+        <p class="notice">
+            No real payment will be collected. Never enter card details,
+            UPI PINs, bank passwords or OTPs here.
+        </p>
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <p>SkillConnect — Local Service Finder Project</p>
+    <button onclick="showPage('contact')">📞 Contact</button>
+    <p class="small" style="color:white">
+        Educational prototype. Verify service providers before hiring.
+    </p>
+</footer>
+
+<!-- CONTACT PAGE -->
+<section id="contact" class="container hidden">
+    <div class="panel">
+        <h2>📞 Contact</h2>
+        <p>This is a demo project without a live support team.</p>
+        <p>To contact a listed worker, use their displayed phone number.</p>
+        <button onclick="showPage('workers')">View Workers</button>
+    </div>
+</section>
+
+<script>
+const STORAGE_KEY = "skillConnectWorkers_v1";
+const BOOKING_KEY = "skillConnectBookings_v1";
+const CHAT_KEY = "skillConnectChat_v1";
+const API_BASE = (window.location.protocol === 'http:' || window.location.protocol === 'https:') ? '' : 'http://127.0.0.1:5000';
+
+function loadData(key, fallback) {
+    try {
+        const value = JSON.parse(localStorage.getItem(key));
+        return value ?? fallback;
+    } catch {
+        return fallback;
+    }
+}
+
+let workers = loadData(STORAGE_KEY, null);
+
+if (!Array.isArray(workers) || workers.length === 0) {
+    workers = [
+        { id: 1, name: "Ramesh Kumar", role: "Plumber", profession: "Plumber", phone: "9876543210", email: "ramesh@example.com", address: "Anna Nagar, Chennai", rating: 4.8 },
+        { id: 2, name: "Kannan", role: "Weaver", profession: "Weaver", phone: "9876543211", email: "kannan@example.com", address: "Kanchipuram, Tamil Nadu", rating: 4.7 },
+        { id: 3, name: "Priya Tailors", role: "Tailor", profession: "Tailor", phone: "9876543212", email: "priya@example.com", address: "T. Nagar, Chennai", rating: 4.9 },
+        { id: 4, name: "Meena", role: "Housekeeper", profession: "Housekeeper", phone: "9876543213", email: "meena@example.com", address: "Velachery, Chennai", rating: 4.6 },
+        { id: 5, name: "Ravi Electricals", role: "Electrician", profession: "Electrician", phone: "9876543214", email: "ravi@example.com", address: "Tambaram, Chennai", rating: 4.8 },
+        { id: 6, name: "Suresh Carpenter", role: "Carpenter", profession: "Carpenter", phone: "9876543215", email: "suresh@example.com", address: "Porur, Chennai", rating: 4.7 },
+        { id: 7, name: "Vijay Paint Works", role: "Painter", profession: "Painter", phone: "9876543216", email: "vijay@example.com", address: "Adyar, Chennai", rating: 4.7 },
+        { id: 8, name: "Mohan Builders", role: "Mason", profession: "Mason", phone: "9876543217", email: "mohan@example.com", address: "Guindy, Chennai", rating: 4.8 },
+        { id: 9, name: "Bala Motors", role: "Motor Mechanic", profession: "Motor Mechanic", phone: "9876543218", email: "bala@example.com", address: "Ambattur, Chennai", rating: 4.6 },
+        { id: 10, name: "Karthik Auto Care", role: "Vehicle Mechanic", profession: "Vehicle Mechanic", phone: "9876543219", email: "karthik@example.com", address: "Chromepet, Chennai", rating: 4.8 }
+    ];
+    saveWorkers();
+}
+
+function saveWorkers() {
+    try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(workers));
+        return true;
+    } catch {
+        return false;
+    }
+}
+
+async function fetchWorkersFromBackend() {
+    try {
+        const res = await fetch(`${API_BASE}/api/workers`);
+        if (res.ok) {
+            const data = await res.json();
+            if (Array.isArray(data) && data.length > 0) {
+                workers = data.map(w => ({
+                    ...w,
+                    profession: w.profession || w.role,
+                    role: w.role || w.profession
+                }));
+                saveWorkers();
+                renderWorkers();
+                populateBookingWorkers();
+            }
+        }
+    } catch (e) {
+        console.log("Backend offline, using local storage cache:", e);
+    }
+}
+
+function showPage(page) {
+    document.querySelectorAll("main > section, #contact")
+        .forEach(section => section.classList.add("hidden"));
+
+    const target = document.getElementById(page);
+    if (target) target.classList.remove("hidden");
+
+    if (page === "workers") renderWorkers();
+    if (page === "booking") {
+        populateBookingWorkers();
+        renderBookings();
+    }
+    if (page === "chat") renderChat();
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function renderWorkers(searchTerm = null) {
+    const list = document.getElementById("workerList");
+    if (!list) return;
+    list.replaceChildren();
+
+    const term = (
+        searchTerm !== null
+            ? searchTerm
+            : (document.getElementById("workerSearch")?.value || "")
+    ).toLowerCase().trim();
+
+    const filtered = workers.filter(worker =>
+        [worker.name, worker.profession || worker.role, worker.address]
+            .some(value => String(value || "").toLowerCase().includes(term))
+    );
+
+    if (filtered.length === 0) {
+        list.textContent = "No workers found.";
+        return;
+    }
+
+    filtered.forEach(worker => {
+        const card = document.createElement("article");
+        card.className = "card";
+
+        const title = document.createElement("h3");
+        title.textContent = worker.name;
+
+        const details = document.createElement("p");
+        details.textContent =
+            (worker.profession || worker.role) + " | " + worker.address;
+
+        const rating = document.createElement("p");
+        rating.textContent = "⭐ Rating: " + (worker.rating ?? "New");
+
+        const phone = document.createElement("p");
+        phone.textContent = "Phone: " + worker.phone;
+
+        const contact = document.createElement("a");
+        contact.href = "tel:" + worker.phone;
+        contact.textContent = "📞 Contact Worker";
+
+        const book = document.createElement("button");
+        book.textContent = "Book Worker";
+        book.style.marginLeft = "8px";
+        book.onclick = () => {
+            showPage("booking");
+            document.getElementById("bookWorker").value = String(worker.id);
+        };
+
+        const edit = document.createElement("button");
+        edit.textContent = "Edit";
+        edit.style.marginTop = "10px";
+        edit.onclick = () => editWorker(worker.id);
+
+        card.append(title, details, rating, phone, contact, book, edit);
+        list.appendChild(card);
+    });
+}
+
+function searchHome() {
+    const term = document.getElementById("homeSearch").value;
+    showPage("workers");
+    document.getElementById("workerSearch").value = term;
+    renderWorkers(term);
+}
+
+document.getElementById("registrationForm")
+.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const worker = {
+        name: document.getElementById("regName").value.trim(),
+        phone: document.getElementById("regPhone").value.trim(),
+        email: document.getElementById("regEmail").value.trim(),
+        profession: document.getElementById("regProfession").value,
+        role: document.getElementById("regProfession").value,
+        address: document.getElementById("regAddress").value.trim(),
+        rating: 5.0
+    };
+
+    if (!worker.name || !worker.address) {
+        document.getElementById("regMessage").textContent =
+            "Please complete all required fields.";
+        return;
+    }
+
+    try {
+        const res = await fetch(`${API_BASE}/api/workers`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(worker)
+        });
+        if (res.ok) {
+            const saved = await res.json();
+            worker.id = saved.id;
+        } else {
+            worker.id = Date.now();
+        }
+    } catch (e) {
+        worker.id = Date.now();
+    }
+
+    workers.push(worker);
+    saveWorkers();
+
+    this.reset();
+    document.getElementById("regMessage").textContent =
+        "Registration successful! Worker added to the database.";
+    document.getElementById("regMessage").className = "success";
+    renderWorkers();
+    populateBookingWorkers();
+});
+
+async function editWorker(id) {
+    const worker = workers.find(item => item.id === id);
+    if (!worker) return;
+
+    const name = prompt("Worker name:", worker.name);
+    if (name === null) return;
+
+    const address = prompt("Worker address:", worker.address);
+    if (address === null) return;
+
+    const phone = prompt("Phone number:", worker.phone);
+    if (phone === null) return;
+
+    if (!name.trim() || !address.trim() ||
+        !/^[0-9]{10}$/.test(phone.trim())) {
+        alert("Enter a valid name, address and 10-digit phone number.");
+        return;
+    }
+
+    const updatedData = {
+        name: name.trim(),
+        address: address.trim(),
+        phone: phone.trim()
+    };
+
+    try {
+        await fetch(`${API_BASE}/api/workers/${id}`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(updatedData)
+        });
+    } catch (e) {
+        console.warn("Backend offline, updating locally", e);
+    }
+
+    worker.name = updatedData.name;
+    worker.address = updatedData.address;
+    worker.phone = updatedData.phone;
+    saveWorkers();
+    renderWorkers();
+    populateBookingWorkers();
+    alert("Worker details updated.");
+}
+
+function populateBookingWorkers() {
+    const select = document.getElementById("bookWorker");
+    if (!select) return;
+    const previous = select.value;
+    select.replaceChildren();
+
+    const first = document.createElement("option");
+    first.value = "";
+    first.textContent = "Select Worker";
+    select.appendChild(first);
+
+    workers.forEach(worker => {
+        const option = document.createElement("option");
+        option.value = String(worker.id);
+        option.textContent = worker.name + " - " + (worker.profession || worker.role);
+        select.appendChild(option);
+    });
+
+    if (workers.some(worker => String(worker.id) === previous)) {
+        select.value = previous;
+    }
+}
+
+document.getElementById("bookingForm")
+.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const workerId = document.getElementById("bookWorker").value;
+    const worker = workers.find(w => String(w.id) === String(workerId));
+
+    const booking = {
+        customer: document.getElementById("bookName").value.trim(),
+        workerId: workerId,
+        workerName: worker ? worker.name : "Worker",
+        workerRole: worker ? (worker.profession || worker.role) : "Service",
+        date: document.getElementById("bookDate").value,
+        time: document.getElementById("bookTime").value,
+        description: document.getElementById("bookDescription").value.trim(),
+        address: document.getElementById("bookDescription").value.trim()
+    };
+
+    if (!booking.workerId) return;
+
+    try {
+        const res = await fetch(`${API_BASE}/api/bookings`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(booking)
+        });
+        if (res.ok) {
+            const saved = await res.json();
+            booking.id = saved.id;
+        } else {
+            booking.id = Date.now();
+        }
+    } catch (e) {
+        booking.id = Date.now();
+    }
+
+    const bookings = loadData(BOOKING_KEY, []);
+    bookings.push(booking);
+    localStorage.setItem(BOOKING_KEY, JSON.stringify(bookings));
+
+    document.getElementById("bookMessage").textContent =
+        "Booking saved successfully! Recorded in backend database.";
+    this.reset();
+    renderBookings();
+});
+
+async function renderBookings() {
+    const container = document.getElementById("bookingList");
+    if (!container) return;
+    container.replaceChildren();
+
+    let bookings = loadData(BOOKING_KEY, []);
+
+    try {
+        const res = await fetch(`${API_BASE}/api/bookings`);
+        if (res.ok) {
+            const backendBookings = await res.json();
+            if (Array.isArray(backendBookings)) {
+                bookings = backendBookings;
+                localStorage.setItem(BOOKING_KEY, JSON.stringify(bookings));
+            }
+        }
+    } catch (e) {
+        console.log("Using cached bookings:", e);
+    }
+
+    if (bookings.length === 0) {
+        container.innerHTML = "<p>No bookings yet.</p>";
+        return;
+    }
+
+    bookings.forEach(booking => {
+        const worker = workers.find(
+            item => String(item.id) === String(booking.workerId)
+        );
+
+        const item = document.createElement("div");
+        item.className = "card";
+
+        const text = document.createElement("p");
+        text.textContent =
+            booking.customer + " — " +
+            (booking.workerName || (worker ? worker.name : "Worker")) +
+            " — " + booking.date + " at " + booking.time +
+            (booking.description ? " (" + booking.description + ")" : "");
+
+        item.appendChild(text);
+        container.appendChild(item);
+    });
+}
+
+async function renderChat() {
+    const container = document.getElementById("chatMessages");
+    if (!container) return;
+    container.replaceChildren();
+
+    let messages = loadData(CHAT_KEY, []);
+
+    try {
+        const res = await fetch(`${API_BASE}/api/chat`);
+        if (res.ok) {
+            const backendChat = await res.json();
+            if (Array.isArray(backendChat)) {
+                messages = backendChat;
+                localStorage.setItem(CHAT_KEY, JSON.stringify(messages));
+            }
+        }
+    } catch (e) {
+        console.log("Using cached chat:", e);
+    }
+
+    if (messages.length === 0) {
+        container.innerHTML = "<p>No messages yet.</p>";
+        return;
+    }
+
+    messages.forEach(message => {
+        const item = document.createElement("div");
+        item.className = "card";
+
+        const text = document.createElement("p");
+        text.textContent = message.name + ": " + (message.text || message.message);
+
+        item.appendChild(text);
+        container.appendChild(item);
+    });
+}
+
+document.getElementById("chatForm")
+.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const name = document.getElementById("chatName").value.trim() || "User";
+    const text = document.getElementById("chatText").value.trim();
+    if (!text) return;
+
+    const msg = { name, text };
+
+    try {
+        await fetch(`${API_BASE}/api/chat`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(msg)
+        });
+    } catch (e) {
+        console.warn("Backend offline, saving chat locally", e);
+    }
+
+    const messages = loadData(CHAT_KEY, []);
+    messages.push(msg);
+    localStorage.setItem(CHAT_KEY, JSON.stringify(messages));
+
+    document.getElementById("chatText").value = "";
+    renderChat();
+});
+
+function demoPayment() {
+    const amount = Number(document.getElementById("paymentAmount").value);
+
+    if (!Number.isFinite(amount) || amount <= 0 || amount > 100000) {
+        document.getElementById("paymentMessage").textContent =
+            "Enter a valid demo amount.";
+        return;
+    }
+
+    document.getElementById("paymentMessage").textContent =
+        "Demo payment simulated for ₹" + amount +
+        ". No money was charged.";
+}
+
+// Initial sync and check navigation
+fetchWorkersFromBackend();
+populateBookingWorkers();
+renderWorkers();
+
+window.addEventListener("DOMContentLoaded", () => {
+    const navPage = localStorage.getItem('navPage');
+    if (navPage) {
+        localStorage.removeItem('navPage');
+        showPage(navPage);
+    } else if (window.location.hash) {
+        const hashPage = window.location.hash.replace('#', '');
+        if (document.getElementById(hashPage)) showPage(hashPage);
+    }
+});
+</script>
+
+</body>
+</html>

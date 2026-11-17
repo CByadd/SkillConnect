@@ -1,0 +1,25 @@
+{
+  "version": 2,
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "/api/index.py"
+    },
+    {
+      "source": "/register",
+      "destination": "/api/index.py"
+    },
+    {
+      "source": "/book/(.*)",
+      "destination": "/api/index.py"
+    },
+    {
+      "source": "/chat/(.*)",
+      "destination": "/api/index.py"
+    },
+    {
+      "source": "/content",
+      "destination": "/content.html"
+    }
+  ]
+}

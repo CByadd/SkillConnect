@@ -1,0 +1,144 @@
+{
+  "workers": [
+    {
+      "id": 1,
+      "name": "Ramesh Kumar",
+      "role": "Plumber",
+      "profession": "Plumber",
+      "phone": "9876543210",
+      "email": "ramesh@example.com",
+      "address": "Anna Nagar, Chennai",
+      "rating": 4.8
+    },
+    {
+      "id": 2,
+      "name": "Kannan",
+      "role": "Weaver",
+      "profession": "Weaver",
+      "phone": "9876543211",
+      "email": "kannan@example.com",
+      "address": "Kanchipuram, Tamil Nadu",
+      "rating": 4.7
+    },
+    {
+      "id": 3,
+      "name": "Priya Tailors",
+      "role": "Tailor",
+      "profession": "Tailor",
+      "phone": "9876543212",
+      "email": "priya@example.com",
+      "address": "T. Nagar, Chennai",
+      "rating": 4.9
+    },
+    {
+      "id": 4,
+      "name": "Meena",
+      "role": "Housekeeper",
+      "profession": "Housekeeper",
+      "phone": "9876543213",
+      "email": "meena@example.com",
+      "address": "Velachery, Chennai",
+      "rating": 4.6
+    },
+    {
+      "id": 5,
+      "name": "Ravi Electricals",
+      "role": "Electrician",
+      "profession": "Electrician",
+      "phone": "9876543214",
+      "email": "ravi@example.com",
+      "address": "Tambaram, Chennai",
+      "rating": 4.8
+    },
+    {
+      "id": 6,
+      "name": "Suresh Carpenter",
+      "role": "Carpenter",
+      "profession": "Carpenter",
+      "phone": "9876543215",
+      "email": "suresh@example.com",
+      "address": "Porur, Chennai",
+      "rating": 4.7
+    },
+    {
+      "id": 7,
+      "name": "Vijay Paint Works",
+      "role": "Painter",
+      "profession": "Painter",
+      "phone": "9876543216",
+      "email": "vijay@example.com",
+      "address": "Adyar, Chennai",
+      "rating": 4.7
+    },
+    {
+      "id": 8,
+      "name": "Mohan Builders",
+      "role": "Mason",
+      "profession": "Mason",
+      "phone": "9876543217",
+      "email": "mohan@example.com",
+      "address": "Guindy, Chennai",
+      "rating": 4.8
+    },
+    {
+      "id": 9,
+      "name": "Bala Motors",
+      "role": "Motor Mechanic",
+      "profession": "Motor Mechanic",
+      "phone": "9876543218",
+      "email": "bala@example.com",
+      "address": "Ambattur, Chennai",
+      "rating": 4.6
+    },
+    {
+      "id": 10,
+      "name": "Karthik Auto Care",
+      "role": "Vehicle Mechanic",
+      "profession": "Vehicle Mechanic",
+      "phone": "9876543219",
+      "email": "karthik@example.com",
+      "address": "Chromepet, Chennai",
+      "rating": 4.8
+    }
+  ],
+  "bookings": [
+    {
+      "id": 1794932228334,
+      "customer": "Deepak",
+      "workerId": 1,
+      "workerName": "Ramesh Kumar",
+      "workerRole": "Plumber",
+      "phone": "9876543210",
+      "date": "2026-11-20",
+      "time": "10:00",
+      "address": "Chennai",
+      "description": "Chennai",
+      "createdAt": "2026-11-17T21:47:08.334533"
+    }
+  ],
+  "chat_messages": {
+    "1": [
+      {
+        "sender": "worker",
+        "name": "Ramesh Kumar",
+        "text": "Hello! How can I help you with plumbing today?"
+      },
+      {
+        "sender": "user",
+        "name": "You",
+        "text": "Hi Ramesh"
+      },
+      {
+        "sender": "worker",
+        "name": "Ramesh Kumar",
+        "text": "Thank you for contacting me! I have received your message: \"Hi Ramesh\". I will be in touch shortly."
+      }
+    ]
+  },
+  "general_chat": [
+    {
+      "name": "SkillConnect Admin",
+      "text": "Welcome to SkillConnect community chat!"
+    }
+  ]
+}
