@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SkillConnect - Local Service Finder</title>
+<title>LocalPro Connect - Local Service Finder</title>
 
 <style>
 * {
@@ -157,7 +157,7 @@ label {
 <body>
 
 <header>
-    <h1>🛠️ SkillConnect</h1>
+    <h1>🛠️ LocalPro Connect</h1>
     <p>Find Trusted Local Service Workers Near You</p>
 </header>
 
@@ -349,7 +349,7 @@ label {
 </main>
 
 <footer>
-    <p>SkillConnect — Local Service Finder Project</p>
+    <p>LocalPro Connect — Local Service Finder Project</p>
     <button onclick="showPage('contact')">📞 Contact</button>
     <p class="small" style="color:white">
         Educational prototype. Verify service providers before hiring.
@@ -367,9 +367,9 @@ label {
 </section>
 
 <script>
-const STORAGE_KEY = "skillConnectWorkers_v1";
-const BOOKING_KEY = "skillConnectBookings_v1";
-const CHAT_KEY = "skillConnectChat_v1";
+const STORAGE_KEY = "localProConnectWorkers_v1";
+const BOOKING_KEY = "localProConnectBookings_v1";
+const CHAT_KEY = "localProConnectChat_v1";
 const API_BASE = (window.location.protocol === 'http:' || window.location.protocol === 'https:') ? '' : 'http://127.0.0.1:5000';
 
 function loadData(key, fallback) {

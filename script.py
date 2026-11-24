@@ -151,7 +151,7 @@ def load_data():
             ]
         },
         [
-            {"name": "SkillConnect Admin", "text": "Welcome to SkillConnect community chat!"}
+            {"name": "LocalPro Connect Admin", "text": "Welcome to LocalPro Connect community chat!"}
         ]
     )
 
@@ -501,7 +501,7 @@ if __name__ == "__main__":
     port = int(os.environ.get("PORT", 5000))
     debug = os.environ.get("FLASK_DEBUG", "True").lower() in ("true", "1")
     print("\n" + "=" * 62)
-    print("🚀 SkillConnect Server Running Successfully!")
+    print("🚀 LocalPro Connect Server Running Successfully!")
     print(f"🌐 Main Portal:     http://localhost:{port}/ (index.html)")
     print(f"⚡ Interactive Hub: http://localhost:{port}/content.html")
     print(f"🔌 REST API:        http://localhost:{port}/api/workers")
